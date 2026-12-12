@@ -321,7 +321,7 @@ end
 
 --BANPLAYERS
 function BanPlayers(data)
-    local targetsteam = tonumber(data.args[1])
+    local targetsteam = tostring(data.args[1])
     local steamid = GetPlayerIdentifierByType(data.source, 'steam')
     if steamid and steamid == targetsteam then
         return CoreFunctions.NotifyRightTip(data.source, T.CantBanSelf, 4000)
@@ -350,7 +350,7 @@ end
 
 --UNBANPLAYERS
 function UnBanPlayers(data)
-    local targetsteam = tonumber(data.args[1])
+    local targetsteam = tostring(data.args[1])
     TriggerEvent("vorpbans:addtodb", false, targetsteam, 0)
     sendDiscordLogs(data.config.webhook, data, data.source, "", "")
 end
