@@ -28,7 +28,7 @@ local function setSkills(data)
     for skillName, skillData in pairs(data.skills) do
         if not Config.Skills[skillName] then
             print(("Skill %s not found in config of Skills"):format(skillName))
-            return
+            goto continue
         end
 
         local currentLevel = skillData.Level
@@ -45,6 +45,8 @@ local function setSkills(data)
             NextLevel = nextLevel
 
         }
+
+        ::continue::
     end
 
     return data.skills
