@@ -319,9 +319,13 @@ function HealPlayers(data)
     CoreFunctions.NotifyRightTip(data.source, string.format(Translation[Lang].Notify.healedPlayer, target), 4000)
 end
 
+local function getSteamIdentifier(id)
+    return id:find("^steam:") and id or "steam:" .. id
+end
+
 --BANPLAYERS
 function BanPlayers(data)
-    local targetsteam = tonumber(data.args[1])
+    local targetsteam = getSteamIdentifier(data.args[1])
     local steamid = GetPlayerIdentifierByType(data.source, 'steam')
     if steamid and steamid == targetsteam then
         return CoreFunctions.NotifyRightTip(data.source, T.CantBanSelf, 4000)
@@ -350,7 +354,7 @@ end
 
 --UNBANPLAYERS
 function UnBanPlayers(data)
-    local targetsteam = tonumber(data.args[1])
+    local targetsteam = getSteamIdentifier(data.args[1])
     TriggerEvent("vorpbans:addtodb", false, targetsteam, 0)
     sendDiscordLogs(data.config.webhook, data, data.source, "", "")
 end
